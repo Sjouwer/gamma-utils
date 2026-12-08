@@ -1,7 +1,7 @@
 package io.github.sjouwer.gammautils;
 
 import io.github.sjouwer.gammautils.config.ModConfig;
-import io.github.sjouwer.gammautils.statuseffect.StatusEffectManager;
+import io.github.sjouwer.gammautils.mobeffect.EffectManager;
 import io.github.sjouwer.gammautils.util.InfoProvider;
 import io.github.sjouwer.gammautils.util.LightLevelUtil;
 import net.minecraft.client.Minecraft;
@@ -164,10 +164,10 @@ public class NightVisionManager {
         InfoProvider.sendMessage(message);
     }
 
-    protected static void toggleStatusEffect() {
-        boolean newStatus = !nightVision.isStatusEffectEnabled();
-        nightVision.setStatusEffectStatus(newStatus);
-        StatusEffectManager.updateNightVisionEffect();
+    protected static void toggleEffect() {
+        boolean newStatus = !nightVision.isEffectEnabled();
+        nightVision.setEffectStatus(newStatus);
+        EffectManager.updateNightVisionEffect();
         Component message = Component.translatable("text.gammautils.message.statusEffectNightVision" + (newStatus ? "On" : "Off"));
         InfoProvider.sendMessage(message);
     }
@@ -181,7 +181,7 @@ public class NightVisionManager {
 
     private static void setNightVisionStatus(boolean status) {
         nightVision.setStatus(status);
-        StatusEffectManager.updateNightVisionEffect();
+        EffectManager.updateNightVisionEffect();
     }
 
     private static void startTransitionTimer(double newValue, double valueChangePerTick, boolean showMessage) {

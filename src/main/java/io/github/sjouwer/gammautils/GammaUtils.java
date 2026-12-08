@@ -1,7 +1,7 @@
 package io.github.sjouwer.gammautils;
 
 import io.github.sjouwer.gammautils.config.ModConfig;
-import io.github.sjouwer.gammautils.statuseffect.*;
+import io.github.sjouwer.gammautils.mobeffect.EffectManager;
 import me.shedaniel.autoconfig.ConfigHolder;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
@@ -32,7 +32,7 @@ public class GammaUtils implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         loadConfigFile();
-        StatusEffectManager.updateAllEffects();
+        EffectManager.updateAllEffects();
 
         KeyBindings.registerBindings();
         Commands.registerCommands();
@@ -55,7 +55,7 @@ public class GammaUtils implements ClientModInitializer {
         }
 
         configHolder.registerSaveListener((manager, data) -> {
-            StatusEffectManager.updateAllEffects();
+            EffectManager.updateAllEffects();
             return InteractionResult.SUCCESS;
         });
     }

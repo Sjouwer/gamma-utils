@@ -1,9 +1,6 @@
 package io.github.sjouwer.gammautils.mixin;
 
-import io.github.sjouwer.gammautils.GammaManager;
-import io.github.sjouwer.gammautils.NightVisionManager;
-import io.github.sjouwer.gammautils.statuseffect.ClientStatusEffect;
-import io.github.sjouwer.gammautils.statuseffect.StatusEffectManager;
+import io.github.sjouwer.gammautils.mobeffect.ClientEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.network.chat.Component;
@@ -16,16 +13,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class MixinMobEffectUtil {
 
     /**
-     * Mixin to show the gamma or night vision percentage instead of the StatusEffect duration
+     * Mixin to show the gamma or night vision percentage instead of the MobEffect duration
      */
     @Inject(method = "formatDuration", at = @At(value = "HEAD"), cancellable = true)
-    private static void getPercentageText(MobEffectInstance effect, float multiplier, float tickRate, CallbackInfoReturnable<Component> info) {
-        if ((effect.getEffect().value() instanceof ClientStatusEffect)) {
-            int percentage = effect.is(StatusEffectManager.NIGHT_VISION)
-                    ? NightVisionManager.getNightVisionPercentage()
-                    : GammaManager.getGammaPercentage();
-
-            info.setReturnValue(Component.literal(percentage + "%"));
+    private static void getPercentageText(MobEffectInstance instance, float multiplier, float tickRate, CallbackInfoReturnable<Component> info) {
+        if ((instance.getEffect().value() instanceof ClientEffect clientEffect)) {
+            info.setReturnValue(clientEffect.getPercentageLiteral());
         }
     }
 }

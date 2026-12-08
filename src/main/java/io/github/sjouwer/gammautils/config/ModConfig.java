@@ -142,11 +142,11 @@ public class ModConfig implements ConfigData {
             return (dynamic ? this.dynamic.transitionSpeed : transition.transitionSpeed) / 100.0;
         }
 
-        public boolean isStatusEffectEnabled() {
+        public boolean isEffectEnabled() {
             return showStatusEffect;
         }
 
-        public void setStatusEffectStatus(boolean status) {
+        public void setEffectStatus(boolean status) {
             showStatusEffect = status;
         }
 
@@ -258,6 +258,8 @@ public class ModConfig implements ConfigData {
         private boolean brightenFogColor = true;
         @Tooltip
         private boolean showStatusEffect = false;
+        @Tooltip
+        private boolean useVanillaIcon = false;
         @Tooltip
         private boolean resetOnClose = false;
         @CollapsibleObject
@@ -392,11 +394,15 @@ public class ModConfig implements ConfigData {
             return limiter.minNightVision;
         }
 
-        public boolean isStatusEffectEnabled() {
+        public boolean isEffectEnabled() {
             return showStatusEffect;
         }
 
-        public void setStatusEffectStatus(boolean status) {
+        public boolean isVanillaIconEnabled() {
+            return useVanillaIcon;
+        }
+
+        public void setEffectStatus(boolean status) {
             showStatusEffect = status;
         }
 
