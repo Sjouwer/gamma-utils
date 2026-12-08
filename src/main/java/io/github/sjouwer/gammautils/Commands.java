@@ -1,7 +1,7 @@
 package io.github.sjouwer.gammautils;
 
 import io.github.sjouwer.gammautils.config.ModConfig;
-import io.github.sjouwer.gammautils.statuseffect.StatusEffectManager;
+import io.github.sjouwer.gammautils.mobeffect.EffectManager;
 import io.github.sjouwer.gammautils.util.InfoProvider;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
@@ -93,25 +93,25 @@ public class Commands {
                         })))
                 .then(literal("statuseffect")
                     .executes(ctx -> {
-                        GammaManager.toggleStatusEffect();
+                        GammaManager.toggleEffect();
                         return 1;
                     })
                     .then(literal("toggle")
                         .executes(ctx -> {
-                            GammaManager.toggleStatusEffect();
+                            GammaManager.toggleEffect();
                             return 1;
                         }))
                     .then(literal("enable")
                         .executes(ctx -> {
-                            config.gamma.setStatusEffectStatus(true);
-                            StatusEffectManager.updateGammaEffect();
+                            config.gamma.setEffectStatus(true);
+                            EffectManager.updateGammaEffect();
                             InfoProvider.sendMessage(Component.translatable("text.gammautils.message.statusEffectGammaOn"));
                             return 1;
                         }))
                     .then(literal("disable")
                         .executes(ctx -> {
-                            config.gamma.setStatusEffectStatus(false);
-                            StatusEffectManager.updateGammaEffect();
+                            config.gamma.setEffectStatus(false);
+                            EffectManager.updateGammaEffect();
                             InfoProvider.sendMessage(Component.translatable("text.gammautils.message.statusEffectGammaOff"));
                             return 1;
                         })))
@@ -215,25 +215,25 @@ public class Commands {
                         })))
                 .then(literal("statuseffect")
                     .executes(ctx -> {
-                        NightVisionManager.toggleStatusEffect();
+                        NightVisionManager.toggleEffect();
                         return 1;
                     })
                     .then(literal("toggle")
                         .executes(ctx -> {
-                            NightVisionManager.toggleStatusEffect();
+                            NightVisionManager.toggleEffect();
                             return 1;
                         }))
                     .then(literal("enable")
                         .executes(ctx -> {
-                            config.nightVision.setStatusEffectStatus(true);
-                            StatusEffectManager.updateNightVisionEffect();
+                            config.nightVision.setEffectStatus(true);
+                            EffectManager.updateNightVisionEffect();
                             InfoProvider.sendMessage(Component.translatable("text.gammautils.message.statusEffectNightVisionOn"));
                             return 1;
                         }))
                     .then(literal("disable")
                         .executes(ctx -> {
-                            config.nightVision.setStatusEffectStatus(false);
-                            StatusEffectManager.updateNightVisionEffect();
+                            config.nightVision.setEffectStatus(false);
+                            EffectManager.updateNightVisionEffect();
                             InfoProvider.sendMessage(Component.translatable("text.gammautils.message.statusEffectNightVisionOff"));
                             return 1;
                         })))

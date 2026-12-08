@@ -1,8 +1,8 @@
 package io.github.sjouwer.gammautils.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import io.github.sjouwer.gammautils.statuseffect.ClientStatusEffect;
-import io.github.sjouwer.gammautils.statuseffect.StatusEffectManager;
+import io.github.sjouwer.gammautils.mobeffect.ClientEffect;
+import io.github.sjouwer.gammautils.mobeffect.EffectManager;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.core.Holder;
@@ -23,16 +23,16 @@ public class MixinHud {
      */
     @ModifyExpressionValue(method = "extractEffects", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getActiveEffects()Ljava/util/Collection;"))
     private static Collection<MobEffectInstance> extractClientEffects(Collection<MobEffectInstance> original) {
-        return StatusEffectManager.addActiveEffects(original);
+        return EffectManager.addActiveEffects(original);
     }
 
     /**
      * Mixin to provide the client StutusEffect Identifier, is needed because they aren't actually registered
      */
     @Inject(method = "getMobEffectSprite", at = @At("HEAD"), cancellable = true)
-    private static void getGammaTexture(Holder<MobEffect> effect, CallbackInfoReturnable<Identifier> info) {
-        if (effect.value() instanceof ClientStatusEffect clientEffect) {
-            info.setReturnValue(clientEffect.getIdentifier());
+    private static void getClientEffectSprite(Holder<MobEffect> effect, CallbackInfoReturnable<Identifier> info) {
+        if (effect.value() instanceof ClientEffect clientEffect) {
+            info.setReturnValue(clientEffect.getSpriteIdentifier());
         }
     }
 }

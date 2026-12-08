@@ -1,7 +1,7 @@
 package io.github.sjouwer.gammautils;
 
 import io.github.sjouwer.gammautils.config.ModConfig;
-import io.github.sjouwer.gammautils.statuseffect.StatusEffectManager;
+import io.github.sjouwer.gammautils.mobeffect.EffectManager;
 import io.github.sjouwer.gammautils.util.InfoProvider;
 import io.github.sjouwer.gammautils.util.LightLevelUtil;
 import net.minecraft.client.Minecraft;
@@ -130,7 +130,7 @@ public class GammaManager {
         }
         else {
             gamma.setValue(newValue);
-            StatusEffectManager.updateGammaEffect();
+            EffectManager.updateGammaEffect();
             if (showMessage) {
                 InfoProvider.showGammaHudMessage();
             }
@@ -148,10 +148,10 @@ public class GammaManager {
         InfoProvider.sendMessage(message);
     }
 
-    protected static void toggleStatusEffect() {
-        boolean newStatus = !gamma.isStatusEffectEnabled();
-        gamma.setStatusEffectStatus(newStatus);
-        StatusEffectManager.updateGammaEffect();
+    protected static void toggleEffect() {
+        boolean newStatus = !gamma.isEffectEnabled();
+        gamma.setEffectStatus(newStatus);
+        EffectManager.updateGammaEffect();
         Component message = Component.translatable("text.gammautils.message.statusEffectGamma" + (newStatus ? "On" : "Off"));
         InfoProvider.sendMessage(message);
     }
@@ -178,7 +178,7 @@ public class GammaManager {
                     gamma.setValue(nextValue);
                 }
 
-                StatusEffectManager.updateGammaEffect();
+                EffectManager.updateGammaEffect();
                 if (showMessage) {
                     InfoProvider.showGammaHudMessage();
                 }

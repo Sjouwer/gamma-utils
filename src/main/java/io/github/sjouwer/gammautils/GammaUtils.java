@@ -2,7 +2,7 @@ package io.github.sjouwer.gammautils;
 
 import com.mojang.logging.LogUtils;
 import io.github.sjouwer.gammautils.config.ModConfig;
-import io.github.sjouwer.gammautils.statuseffect.StatusEffectManager;
+import io.github.sjouwer.gammautils.mobeffect.EffectManager;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.AutoConfigClient;
 import me.shedaniel.autoconfig.ConfigHolder;
@@ -46,7 +46,7 @@ public class GammaUtils {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         loadConfigFile();
-        StatusEffectManager.updateAllEffects();
+        EffectManager.updateAllEffects();
 
         ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory.class, () ->
                 (_, parent) -> AutoConfigClient.getConfigScreen(ModConfig.class, parent).get());
@@ -86,7 +86,7 @@ public class GammaUtils {
         }
 
         configHolder.registerSaveListener((manager, data) -> {
-            StatusEffectManager.updateAllEffects();
+            EffectManager.updateAllEffects();
             return InteractionResult.SUCCESS;
         });
     }

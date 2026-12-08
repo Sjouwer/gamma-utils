@@ -112,6 +112,9 @@
     "text.autoconfig.gammautils.option.nightVision.showStatusEffect": "Show Status Effect",
     "text.autoconfig.gammautils.option.nightVision.showStatusEffect.@Tooltip": "Show the Night Vision HUD and inventory \nicon just like a normal status effect",
 
+    "text.autoconfig.gammautils.option.nightVision.useVanillaIcon": "Use vanilla icon",
+    "text.autoconfig.gammautils.option.nightVision.useVanillaIcon.@Tooltip":"This mod uses its own Night Vision icon to \ndistinguish it from the vanilla one. \nEnable this option if you prefer for this \nmod to use the vanilla icon anyway.",
+
     "text.autoconfig.gammautils.option.nightVision.resetOnClose": "Reset On Close",
     "text.autoconfig.gammautils.option.nightVision.resetOnClose.@Tooltip": "Disable Night Vision when Minecraft closes",
 
